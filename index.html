@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HireSense - Intelligent Resume Screening Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <span class="logo-icon">🎯</span>
+                    <span class="logo-text">HireSense</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#why-choose">Why Us</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#dashboard-preview">Dashboard</a></li>
+                </ul>
+                <div class="nav-buttons">
+                    <button class="btn btn-outline" onclick="openModal('applicant')">Apply Now</button>
+                    <button class="btn btn-primary" onclick="openModal('hr')">HR Dashboard</button>
+                </div>
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-left">
+                    <div class="hero-badge">AI-Powered HR Technology</div>
+                    <h1 class="hero-title">Intelligent Resume Screening for <span class="highlight">Smarter Hiring Decisions</span></h1>
+                    <p class="hero-subtitle">HireSense leverages Natural Language Processing to analyze resumes, extract key qualifications, and generate transparent candidate–job matching scores. Our platform empowers HR teams with data-driven insights while maintaining human oversight in every hiring decision.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary btn-large" onclick="openModal('applicant')">
+                            <span>Apply for a Job</span>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <button class="btn btn-outline btn-large" onclick="openModal('hr')">
+                            <span>HR Dashboard</span>
+                        </button>
+                    </div>
+                    <div class="hero-features">
+                        <div class="feature-item">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M7 10L9 12L13 8M19 10C19 14.9706 14.9706 19 10 19C5.02944 19 1 14.9706 1 10C1 5.02944 5.02944 1 10 1C14.9706 1 19 5.02944 19 10Z" stroke="#00B873" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>NLP-Powered Analysis</span>
+                        </div>
+                        <div class="feature-item">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M7 10L9 12L13 8M19 10C19 14.9706 14.9706 19 10 19C5.02944 19 1 14.9706 1 10C1 5.02944 5.02944 1 10 1C14.9706 1 19 5.02944 19 10Z" stroke="#00B873" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Explainable Scoring</span>
+                        </div>
+                        <div class="feature-item">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M7 10L9 12L13 8M19 10C19 14.9706 14.9706 19 10 19C5.02944 19 1 14.9706 1 10C1 5.02944 5.02944 1 10 1C14.9706 1 19 5.02944 19 10Z" stroke="#00B873" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Human-in-the-Loop</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <div class="hero-image-container">
+                        <div class="hero-image-placeholder">
+                            <svg width="100%" height="100%" viewBox="0 0 600 500" fill="none">
+                                <!-- Dashboard illustration -->
+                                <rect x="50" y="80" width="500" height="350" rx="12" fill="#F0FDF4"/>
+                                <rect x="70" y="100" width="200" height="8" rx="4" fill="#00B873"/>
+                                <rect x="70" y="130" width="460" height="60" rx="8" fill="white"/>
+                                <rect x="90" y="145" width="120" height="12" rx="6" fill="#E5E7EB"/>
+                                <rect x="90" y="165" width="80" height="8" rx="4" fill="#E5E7EB"/>
+                                <circle cx="460" cy="160" r="25" fill="#00B873" opacity="0.1"/>
+                                <text x="460" y="167" text-anchor="middle" fill="#00B873" font-size="18" font-weight="bold">85%</text>
+                                
+                                <rect x="70" y="210" width="460" height="60" rx="8" fill="white"/>
+                                <rect x="90" y="225" width="140" height="12" rx="6" fill="#E5E7EB"/>
+                                <rect x="90" y="245" width="100" height="8" rx="4" fill="#E5E7EB"/>
+                                <circle cx="460" cy="240" r="25" fill="#00B873" opacity="0.1"/>
+                                <text x="460" y="247" text-anchor="middle" fill="#00B873" font-size="18" font-weight="bold">92%</text>
+                                
+                                <rect x="70" y="290" width="460" height="60" rx="8" fill="white"/>
+                                <rect x="90" y="305" width="160" height="12" rx="6" fill="#E5E7EB"/>
+                                <rect x="90" y="325" width="90" height="8" rx="4" fill="#E5E7EB"/>
+                                <circle cx="460" cy="320" r="25" fill="#00B873" opacity="0.1"/>
+                                <text x="460" y="327" text-anchor="middle" fill="#00B873" font-size="18" font-weight="bold">78%</text>
+                                
+                                <!-- Floating elements -->
+                                <circle cx="480" cy="60" r="20" fill="#00B873" opacity="0.2"/>
+                                <circle cx="520" cy="90" r="15" fill="#00B873" opacity="0.15"/>
+                                <rect x="30" y="200" width="8" height="8" rx="2" fill="#00B873" opacity="0.3"/>
+                                <rect x="520" cy="380" width="12" height="12" rx="3" fill="#00B873" opacity="0.25"/>
+                            </svg>
+                        </div>
+                        <div class="floating-card floating-card-1">
+                            <div class="card-icon">📊</div>
+                            <div class="card-text">
+                                <div class="card-title">Match Score</div>
+                                <div class="card-value">85%</div>
+                            </div>
+                        </div>
+                        <div class="floating-card floating-card-2">
+                            <div class="card-icon">✓</div>
+                            <div class="card-text">
+                                <div class="card-title">Verified Skills</div>
+                                <div class="card-value">12+</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-wave">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,0 C300,80 600,80 900,40 L1200,20 L1200,120 L0,120 Z" fill="white"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Our Solutions</div>
+                <h2 class="section-title">Comprehensive HR Technology Suite</h2>
+                <p class="section-subtitle">Three core capabilities designed to transform your recruitment process</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <rect width="48" height="48" rx="12" fill="#E8F8F3"/>
+                            <path d="M16 18H32M16 24H32M16 30H26" stroke="#00B873" stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="30" cy="30" r="2" fill="#00B873"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Resume Analysis</h3>
+                    <p class="service-description">Advanced Natural Language Processing algorithms automatically parse and summarize resume content, extracting key skills, experience levels, educational qualifications, and career trajectories. Our system identifies relevant competencies and structures unstructured text data for rapid evaluation.</p>
+                    <ul class="service-features">
+                        <li>Automated text extraction</li>
+                        <li>Skill identification & categorization</li>
+                        <li>Experience timeline mapping</li>
+                        <li>Education verification support</li>
+                    </ul>
+                </div>
+                <div class="service-card service-card-featured">
+                    <div class="featured-badge">Most Popular</div>
+                    <div class="service-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <rect width="48" height="48" rx="12" fill="#00B873"/>
+                            <path d="M24 16L26.472 21.0557L32 21.8L28 25.7082L28.944 31.2L24 28.5557L19.056 31.2L20 25.7082L16 21.8L21.528 21.0557L24 16Z" fill="white" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Candidate–Job Matching</h3>
+                    <p class="service-description">Transparent, rule-based scoring system computes candidate–job fit percentages by comparing extracted qualifications against position requirements. Each score component is explainable, traceable, and adjustable according to organizational priorities and role specifications.</p>
+                    <ul class="service-features">
+                        <li>Multi-criteria matching algorithm</li>
+                        <li>Weighted scoring methodology</li>
+                        <li>Explainable score breakdowns</li>
+                        <li>Customizable evaluation criteria</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <rect width="48" height="48" rx="12" fill="#E8F8F3"/>
+                            <rect x="14" y="14" width="20" height="20" rx="2" stroke="#00B873" stroke-width="2.5"/>
+                            <path d="M20 20H28M20 24H28M20 28H25" stroke="#00B873" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">HR Decision Support</h3>
+                    <p class="service-description">Comprehensive dashboard interface provides HR professionals with centralized access to candidate pools, comparative analytics, and decision-support metrics. System facilitates informed human judgment rather than replacing it, ensuring recruiters maintain full control over hiring outcomes.</p>
+                    <ul class="service-features">
+                        <li>Centralized applicant dashboard</li>
+                        <li>Comparative candidate analytics</li>
+                        <li>Interview scheduling support</li>
+                        <li>Audit trail & compliance tracking</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Section -->
+    <section id="why-choose" class="why-choose">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Competitive Advantages</div>
+                <h2 class="section-title">Why Choose HireSense</h2>
+                <p class="section-subtitle">Built on principles of transparency, fairness, and human-centered design</p>
+            </div>
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <circle cx="16" cy="16" r="14" stroke="#00B873" stroke-width="2"/>
+                            <path d="M16 10V16L20 20" stroke="#00B873" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="why-title">Bias-Aware Screening</h3>
+                    <p class="why-description">System design incorporates fairness considerations by focusing on job-relevant qualifications and providing transparent criteria, reducing potential for unconscious bias in initial screening stages.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <rect x="4" y="4" width="24" height="24" rx="4" stroke="#00B873" stroke-width="2"/>
+                            <path d="M10 16L14 20L22 12" stroke="#00B873" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="why-title">Explainable Matching Scores</h3>
+                    <p class="why-description">Every score is accompanied by detailed breakdowns showing which criteria contributed to the result, ensuring transparency and enabling HR teams to understand system recommendations.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <circle cx="12" cy="12" r="4" stroke="#00B873" stroke-width="2"/>
+                            <circle cx="20" cy="20" r="4" stroke="#00B873" stroke-width="2"/>
+                            <path d="M15 14L17.5 17.5" stroke="#00B873" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="why-title">Human-in-the-Loop Decisions</h3>
+                    <p class="why-description">Platform serves as decision support, not decision replacement. Final hiring authority remains with human recruiters who consider complete candidate profiles, interviews, and organizational fit.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <rect x="6" y="6" width="20" height="20" rx="2" stroke="#00B873" stroke-width="2"/>
+                            <path d="M16 11V16M16 21H16.01" stroke="#00B873" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="why-title">Secure Resume Handling</h3>
+                    <p class="why-description">Conceptual architecture includes encryption protocols, access controls, and data retention policies designed to protect sensitive applicant information throughout the screening process.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <path d="M8 16H24M8 10H24M8 22H20" stroke="#00B873" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="26" cy="22" r="2" fill="#00B873"/>
+                        </svg>
+                    </div>
+                    <h3 class="why-title">Scalable System Design</h3>
+                    <p class="why-description">Architecture supports processing of high application volumes while maintaining consistent evaluation standards, enabling organizations to handle recruitment surges efficiently.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <path d="M16 4L4 10L16 16L28 10L16 4Z" stroke="#00B873" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M4 22L16 28L28 22" stroke="#00B873" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M4 16L16 22L28 16" stroke="#00B873" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="why-title">Research-Driven Architecture</h3>
+                    <p class="why-description">System development grounded in academic research on fair hiring practices, NLP methodologies, and human–AI interaction patterns, ensuring evidence-based design decisions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="statistics">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="1000">0</div>
+                    <div class="stat-label">Resumes Analyzed</div>
+                    <div class="stat-note">(Demo Dataset)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="95">0</div>
+                    <div class="stat-label">Screening Efficiency</div>
+                    <div class="stat-note">(Simulated Metric)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="50">0</div>
+                    <div class="stat-label">Partner Companies</div>
+                    <div class="stat-note">(Conceptual Scale)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-badge">Academic Research</div>
+                    <div class="stat-label">Prototype Status</div>
+                    <div class="stat-note">(Non-Production)</div>
+                </div>
+            </div>
+            <div class="stats-disclaimer">
+                <p><strong>⚠️ Data Disclaimer:</strong> All statistics represent simulated data from academic research scenarios. This platform is a prototype and does not reflect real-world deployment metrics.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Applicant Flow Section -->
+    <section class="applicant-flow">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Application Process</div>
+                <h2 class="section-title">Candidate Journey</h2>
+                <p class="section-subtitle">Streamlined four-step process from application to HR review</p>
+            </div>
+            <div class="flow-container">
+                <div class="flow-step">
+                    <div class="flow-number">01</div>
+                    <div class="flow-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <rect width="48" height="48" rx="24" fill="#E8F8F3"/>
+                            <path d="M24 16V32M18 26L24 32L30 26" stroke="#00B873" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="flow-title">Upload Resume</h3>
+                    <p class="flow-description">Candidates submit resume documents through secure upload interface (mock functionality in prototype)</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="flow-number">02</div>
+                    <div class="flow-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <rect width="48" height="48" rx="24" fill="#E8F8F3"/>
+                            <path d="M16 20H32M16 24H32M16 28H28" stroke="#00B873" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="flow-title">Resume Summary</h3>
+                    <p class="flow-description">NLP engine processes document, extracting skills, experience, education into structured format</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="flow-number">03</div>
+                    <div class="flow-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <rect width="48" height="48" rx="24" fill="#E8F8F3"/>
+                            <circle cx="24" cy="24" r="8" stroke="#00B873" stroke-width="2.5"/>
+                            <path d="M24 20V24L27 27" stroke="#00B873" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="flow-title">Score Computation</h3>
+                    <p class="flow-description">Matching algorithm compares candidate profile against job requirements, generating transparent score</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="flow-number">04</div>
+                    <div class="flow-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <rect width="48" height="48" rx="24" fill="#E8F8F3"/>
+                            <path d="M20 24L23 27L28 22" stroke="#00B873" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="24" cy="24" r="8" stroke="#00B873" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+                    <h3 class="flow-title">HR Review</h3>
+                    <p class="flow-description">HR team receives candidate summary and matching insights for informed decision-making</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Preview Section -->
+    <section id="dashboard-preview" class="dashboard-preview">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Platform Interface</div>
+                <h2 class="section-title">HR Dashboard Preview</h2>
+                <p class="section-subtitle">Centralized interface for candidate management and evaluation (static mockup)</p>
+            </div>
+            <div class="dashboard-mockup">
+                <div class="dashboard-header">
+                    <h3>Applicant Overview</h3>
+                    <div class="dashboard-filters">
+                        <button class="filter-btn active">All Candidates</button>
+                        <button class="filter-btn">Shortlisted</button>
+                        <button class="filter-btn">Under Review</button>
+                    </div>
+                </div>
+                <div class="dashboard-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Candidate Name</th>
+                                <th>Position Applied</th>
+                                <th>Match Score</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="table-row">
+                                <td>
+                                    <div class="candidate-info">
+                                        <div class="candidate-avatar">SC</div>
+                                        <div>
+                                            <div class="candidate-name">Sarah Chen</div>
+                                            <div class="candidate-email">s.chen@email.com</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Senior Software Engineer</td>
+                                <td>
+                                    <div class="score-badge score-high">88%</div>
+                                </td>
+                                <td><span class="status-badge status-shortlisted">Shortlisted</span></td>
+                                <td><button class="action-btn">View Details</button></td>
+                            </tr>
+                            <tr class="table-row">
+                                <td>
+                                    <div class="candidate-info">
+                                        <div class="candidate-avatar">MR</div>
+                                        <div>
+                                            <div class="candidate-name">Michael Rodriguez</div>
+                                            <div class="candidate-email">m.rodriguez@email.com</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Senior Software Engineer</td>
+                                <td>
+                                    <div class="score-badge score-high">82%</div>
+                                </td>
+                                <td><span class="status-badge status-review">Under Review</span></td>
+                                <td><button class="action-btn">View Details</button></td>
+                            </tr>
+                            <tr class="table-row">
+                                <td>
+                                    <div class="candidate-info">
+                                        <div class="candidate-avatar">ET</div>
+                                        <div>
+                                            <div class="candidate-name">Emily Thompson</div>
+                                            <div class="candidate-email">e.thompson@email.com</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Product Manager</td>
+                                <td>
+                                    <div class="score-badge score-medium">76%</div>
+                                </td>
+                                <td><span class="status-badge status-review">Under Review</span></td>
+                                <td><button class="action-btn">View Details</button></td>
+                            </tr>
+                            <tr class="table-row">
+                                <td>
+                                    <div class="candidate-info">
+                                        <div class="candidate-avatar">DK</div>
+                                        <div>
+                                            <div class="candidate-name">David Kim</div>
+                                            <div class="candidate-email">d.kim@email.com</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Data Scientist</td>
+                                <td>
+                                    <div class="score-badge score-high">91%</div>
+                                </td>
+                                <td><span class="status-badge status-shortlisted">Shortlisted</span></td>
+                                <td><button class="action-btn">View Details</button></td>
+                            </tr>
+                            <tr class="table-row">
+                                <td>
+                                    <div class="candidate-info">
+                                        <div class="candidate-avatar">JW</div>
+                                        <div>
+                                            <div class="candidate-name">Jessica Williams</div>
+                                            <div class="candidate-email">j.williams@email.com</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>UX Designer</td>
+                                <td>
+                                    <div class="score-badge score-medium">73%</div>
+                                </td>
+                                <td><span class="status-badge status-reviewed">Reviewed</span></td>
+                                <td><button class="action-btn">View Details</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="dashboard-note">
+                    <p>⚠️ This is a static interface mockup for demonstration purposes. No actual data processing or candidate management functionality is implemented.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">System Architecture</div>
+                <h2 class="section-title">How the System Works</h2>
+                <p class="section-subtitle">Technical foundations and operational principles</p>
+            </div>
+            <div class="how-grid">
+                <div class="how-card">
+                    <div class="how-icon">🧠</div>
+                    <h3 class="how-title">Natural Language Processing</h3>
+                    <p class="how-description">The system employs text analysis techniques to parse resume documents and extract structured information. NLP algorithms identify named entities (organizations, institutions), categorize skills and competencies, and map work experience chronologically. This automated extraction converts unstructured resume text into queryable, comparable data points for evaluation.</p>
+                    <div class="how-tech">
+                        <span class="tech-tag">Tokenization</span>
+                        <span class="tech-tag">Named Entity Recognition</span>
+                        <span class="tech-tag">Semantic Analysis</span>
+                    </div>
+                </div>
+                <div class="how-card">
+                    <div class="how-icon">⚖️</div>
+                    <h3 class="how-title">Rule-Based Scoring Logic</h3>
+                    <p class="how-description">Matching scores are computed through transparent, configurable rules rather than opaque machine learning models. The system compares extracted candidate attributes against predefined job requirements using weighted criteria. Each requirement (e.g., years of experience, specific skills) contributes proportionally to the final score, with all calculations fully auditable and interpretable.</p>
+                    <div class="how-tech">
+                        <span class="tech-tag">Criteria Weighting</span>
+                        <span class="tech-tag">Threshold Matching</span>
+                        <span class="tech-tag">Score Aggregation</span>
+                    </div>
+                </div>
+                <div class="how-card">
+                    <div class="how-icon">📊</div>
+                    <h3 class="how-title">Explainable AI Principles</h3>
+                    <p class="how-description">Every score generated by the system includes detailed explanations showing which candidate attributes matched which job requirements and to what degree. HR users can drill down into score components, understand contribution percentages, and identify specific qualifications that influenced the result. This transparency enables informed human oversight and builds trust in system recommendations.</p>
+                    <div class="how-tech">
+                        <span class="tech-tag">Score Decomposition</span>
+                        <span class="tech-tag">Contribution Analysis</span>
+                        <span class="tech-tag">Audit Logging</span>
+                    </div>
+                </div>
+                <div class="how-card">
+                    <div class="how-icon">👥</div>
+                    <h3 class="how-title">Decision Support, Not Replacement</h3>
+                    <p class="how-description">HireSense is architected as a decision support system that augments human judgment rather than replacing it. The platform provides HR professionals with structured data and analytical insights, but final hiring decisions remain under human control. Recruiters evaluate complete candidate profiles, conduct interviews, assess cultural fit, and consider organizational needs that extend beyond algorithmic scoring.</p>
+                    <div class="how-tech">
+                        <span class="tech-tag">Human Oversight</span>
+                        <span class="tech-tag">Recommendation System</span>
+                        <span class="tech-tag">Final Authority: Human</span>
+                    </div>
+                </div>
+            </div>
+            <div class="how-emphasis">
+                <h3>Ethical Design Commitment</h3>
+                <p>HireSense development prioritizes fairness, transparency, and accountability. The system focuses on job-relevant qualifications, provides explainable outputs, and maintains human decision-making authority. All design choices are documented, and the platform architecture supports regular auditing to identify and address potential biases or unintended consequences.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <span class="logo-icon">🎯</span>
+                        <span class="logo-text">HireSense</span>
+                    </div>
+                    <p class="footer-description">An intelligent resume screening and candidate matching platform developed as an academic research prototype. HireSense demonstrates the application of Natural Language Processing and transparent scoring methodologies to support data-driven hiring decisions.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link">LinkedIn</a>
+                        <a href="#" class="social-link">Research Paper</a>
+                        <a href="#" class="social-link">GitHub</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-heading">Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#why-choose">Why Choose Us</a></li>
+                        <li><a href="#dashboard-preview">Dashboard</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-heading">Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Research Methodology</a></li>
+                        <li><a href="#">Academic Publications</a></li>
+                        <li><a href="#">Technical Architecture</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-heading">Contact</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Research Team</a></li>
+                        <li><a href="#">Collaboration Inquiries</a></li>
+                        <li><a href="#">Academic Partnerships</a></li>
+                        <li><a href="#">Feedback & Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-disclaimer">
+                <p><strong>⚠️ Academic Prototype Disclaimer</strong></p>
+                <p>This platform is a prototype developed for academic research purposes and is not intended for production deployment. HireSense does not process real resume data, make actual hiring decisions, or provide operational recruitment services. All demonstrated functionalities, statistics, and candidate information are simulated for research and educational demonstration. The system serves to illustrate technical concepts and design principles in HR technology rather than to function as a deployable product.</p>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 HireSense Research Project. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a> | <a href="#">Academic Use License</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
